@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import { generateImageUrl, generateMemeImagePrompt } from '../services/ai'
+import { getRandomBackdrop } from '../services/tmdb'
 
 interface RandomMemeImageProps {
   onBack: () => void
@@ -24,9 +25,15 @@ export function RandomMemeImage({ onBack }: RandomMemeImageProps) {
     setIsAnimating(true)
     setError(null)
     try {
-      const prompt = await generateMemeImagePrompt()
-      const url = await generateImageUrl(prompt)
-      setMemeImage({ url, caption: prompt })
+      // Prefer TMDB image when API key exists
+      try {
+        const img = await getRandomBackdrop()
+        setMemeImage({ url: img.url, caption: img.caption })
+      } catch (_) {
+        const prompt = await generateMemeImagePrompt()
+        const url = await generateImageUrl(prompt)
+        setMemeImage({ url, caption: prompt })
+      }
     } catch (e: any) {
       const message = e?.message || 'Помилка генерації зображення'
       setError(message)

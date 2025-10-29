@@ -18,4 +18,16 @@
  ```
 
  Restart the dev server. Note: without a backend proxy, the key is exposed to the browser and should not be used in production.
+
+  ## TMDB integration
+
+  To fetch movies and images from TMDB, add your API key to `.env`:
+
+  ```
+  VITE_TMDB_API_KEY=YOUR_TMDB_BEARER_TOKEN
+  ```
+
+  The app uses TMDB for:
+  - Random movies in `RandomMovie.tsx`
+  - Random backdrops in `RandomMemeImage.tsx` (falls back to AI if TMDB fails)
   # randomimho
